@@ -96,6 +96,31 @@ function checkEligibility(age,isEmployed){
 //}
 // Function functionName(parameters){Functionality}
  
+//******//TASK 4// : Refactoring for Reusability//*******//
+
+//Refactor the calculateTotalCost function from Task 2 to include an optional discount parameter. 
+// If the discount is provided, the function should subtract the discount from the total cost before applying tax.
+//If no discount is provided, calculate the total cost as before.
+
+//Declare Vairiables, Define Functions, Invoke Functions//
+
+
+let discount;
+
+function calculateTotalCostWithDiscount(price,quantity,taxRate,discount){
+    if( discount<=0|| !discount){
+        return calculateTotalCost(price,quantity,taxRate)
+    }else{
+               totalCost = price * quantity // taking price and quantity of item 
+               totalCostWithDiscount = totalCost -  discount // applying discount 
+               taxamount = totalCostWithDiscount * (taxRate) // applying tax after discount
+               totalCostWithDiscountAfterTax = totalCostWithDiscount + taxamount // dicounted price after tax 
+              return totalCostWithDiscountAfterTax
+
+    }
+}
+ console.log(calculateTotalCostWithDiscount(20,2,0.10,5.00));
+ console.log(calculateTotalCostWithDiscount(20,2,0.10,0));//this is w.o discount 
 
 
 
